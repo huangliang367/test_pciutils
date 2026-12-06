@@ -1,0 +1,28 @@
+/* 由 CMake configure_file 生成,替代 lib/configure 生成的 lib/config.h */
+#define PCI_CONFIG_H
+
+#define PCI_ARCH_@PCI_ARCH_UPPER@
+#define PCI_OS_LINUX
+
+/* 访问方法(Linux:aarch64 无 i386-ports,只有 sysfs/proc/dump) */
+#define PCI_HAVE_PM_LINUX_SYSFS
+#define PCI_HAVE_PM_LINUX_PROC
+#define PCI_HAVE_PM_DUMP
+#define PCI_HAVE_LINUX_BYTEORDER_H
+#define PCI_PATH_PROC_BUS_PCI "/proc/bus/pci"
+#define PCI_PATH_SYS_BUS_PCI "/sys/bus/pci"
+#define PCI_HAVE_64BIT_ADDRESS
+
+/* pci.ids 数据库 */
+#cmakedefine PCI_COMPRESSED_IDS
+#define PCI_IDS "@PCI_IDS_FILE@"
+#define PCI_PATH_IDS_DIR "@PCIUTILS_IDS_DIR@"
+
+/* DNS 解析 ID */
+#cmakedefine PCI_USE_DNS
+#cmakedefine PCI_ID_DOMAIN "@PCI_ID_DOMAIN@"
+
+/* udev hwdb 解析设备名 */
+#cmakedefine PCI_HAVE_HWDB
+
+#define PCILIB_VERSION "@PCIUTILS_VERSION@"
