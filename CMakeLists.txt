@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 4.2.3)
 
-include(cmake/toolchain.cmake)
+# include(cmake/toolchain.cmake)
 
 project(test_pciutils C)
 
