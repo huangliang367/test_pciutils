@@ -14,3 +14,7 @@ fi
 
 cmake --preset "$PRESET"
 cmake --build --preset "$PRESET" -j"$(nproc)"
+
+echo
+file build/src/api/rc/download_rc
+file build/src/api/ep/download_ep
