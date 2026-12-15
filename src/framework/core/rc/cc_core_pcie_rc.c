@@ -35,14 +35,14 @@ int cc_core_pcie_get_bus_addresses_for_device(int vendor_id, int device_id, stru
 				fprintf(stderr, "Max number of supported devices is %d, Current number of devices: %d\n", support_device_max_num, dev_max_num);
 				break;
 			}
-		}
 
-		ret = rk_device_name(dev, pci_bus[dev_max_num].address);
-		if (ret != 0) {
-			fprintf(stderr, "get bus address error, ret = %d, device number = %d\n", ret, dev_max_num);
-			continue;
+			ret = rk_device_name(dev, pci_bus[dev_max_num].address);
+			if (ret != 0) {
+				fprintf(stderr, "get bus address error, ret = %d, device number = %d\n", ret, dev_max_num);
+				continue;
+			}
+			dev_max_num++;
 		}
-		dev_max_num++;
 	}
 
 	pci_cleanup(pacc);
