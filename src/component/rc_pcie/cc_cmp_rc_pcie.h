@@ -33,5 +33,7 @@ struct cc_cmp_pcie_dev_mode {
 };
 
 int cc_cmp_pcie_get_pci_bus_addresses(int vendor_id, int devcie_id, struct cc_cmp_pcie_dev_bus *pci_bus);
+CC_HANDLES cc_cmp_pcie_device_init(struct cc_cmp_pcie_dev_attr_t *dev);
+int cc_cmp_pcie_device_open(CC_HANDLES handles, void **file);
 
 #endif /** __COMPONENT_INCLUDE_CC_RC_PCIE_H__ */

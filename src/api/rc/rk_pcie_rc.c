@@ -19,3 +19,20 @@ int rk_pcie_get_pci_bus_address(int vendor_id, int device_id, struct pcie_dev_bu
 
 	return ret;
 }
+
+RK_PCIE_HANDLES rk_pcie_device_init(struct pcie_dev_attr_t *dev_attr)
+{
+	struct cc_cmp_pcie_dev_attr_t attr = {0};
+	CC_HANDLES handles;
+
+	attr.vendor_id = dev_attr->vendor_id;
+	attr.device_id = dev_attr->device_id;
+	memcpy(attr.pci_bus_address, dev_attr->pci_bus_address, CC_PCI_BUS_MAX_NAME);
+
+	handles = cc_cmp_pcie_device_init(&attr);
+	if (handles != NULL) {
+		cc_cmp_pcie_device_open(handles, NULL);
+	}
+
+	return handles;
+}

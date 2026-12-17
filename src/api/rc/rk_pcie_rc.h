@@ -37,5 +37,6 @@ struct pcie_dev_mode {
 };
 
 int rk_pcie_get_pci_bus_address(int vendor_id, int device_id, struct pcie_dev_bus *pci_bus);
+RK_PCIE_HANDLES rk_pcie_device_init(struct pcie_dev_attr_t *dev_attr);
 
 #endif /** __RK_PCIE_RC_H__ */
